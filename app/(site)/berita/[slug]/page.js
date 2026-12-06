@@ -11,7 +11,7 @@ async function get(slug) {
 }
 export async function generateMetadata({ params }) {
   const a = await get((await params).slug);
-  return { title: a ? `${a.title || a.title_rumi} – وريتا` : 'وريتا' };
+  return { title: a ? (a.title || a.title_rumi) : undefined };
 }
 const paras = (s) => (s || '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
 export default async function Berita({ params }) {

@@ -1,5 +1,8 @@
 import './globals.css';
-export const metadata = { title: 'وريتا', description: 'Warita – berita dalam tulisan Jawi' };
+export const metadata = {
+  title: { default: 'واريتا | Warita', template: '%s | واريتا | Warita' },
+  description: 'Warita – Tinta pusaka, berita semasa',
+};
 export default function Root({ children }) {
   return (
     <html lang="ms-Arab" dir="rtl">

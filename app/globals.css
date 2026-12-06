@@ -64,7 +64,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .adm td.t{font-family:"Noto Naskh Arabic",serif;font-size:18px;direction:rtl;text-align:right}
 .adm form{display:inline}
 .err{color:#c0222f}
-.rm{display:block;font-size:.6em;font-weight:400;font-family:system-ui,sans-serif;color:var(--mute);line-height:1.5;direction:ltr;text-align:right}
+.rm{display:block;font-size:.6em;font-weight:400;font-family:system-ui,sans-serif;color:var(--mute);line-height:1.5;}
 .rm.only{font-size:1em;color:inherit;font-family:inherit}
 nav .rm{color:rgba(255,255,255,.75);font-size:.62em}
 .lead h2 .rm{font-size:.45em}
@@ -75,3 +75,8 @@ nav .rm{color:rgba(255,255,255,.75);font-size:.62em}
 .seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
 .adm [hidden]{display:none}
 .adm .tabs{margin:10px 0}
+.mast p{font-size:19px;font-weight:600;opacity:.95;margin:0}
+.mast .rm{color:rgba(255,255,255,.8);text-align:center}
+.mast a .rm{font-size:.28em;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.sym{color:inherit;cursor:default;text-decoration:none}
+.empty .rm{text-align:center}
