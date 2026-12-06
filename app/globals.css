@@ -80,3 +80,7 @@ nav .rm{color:rgba(255,255,255,.75);font-size:.62em}
 .mast a .rm{font-size:.28em;letter-spacing:.2em;text-transform:uppercase;text-align:center}
 .sym{color:inherit;cursor:default;text-decoration:none}
 .empty .rm{text-align:center}
+.rm{text-align:left}
+nav .rm,.mast .rm,.empty .rm{text-align:center}
+.art .body p{text-indent:2em}
+.art .body .rm{text-indent:0}

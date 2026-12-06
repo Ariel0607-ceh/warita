@@ -66,7 +66,7 @@ export default function EditForm({ a, action, cats, err }) {
         <label htmlFor="body_rumi">Isi berita (Rumi)</label>
         <textarea id="body_rumi" name="body_rumi" lang="ms" rows={16} defaultValue={a.body_rumi} />
       </div>
-      <p className="hint">Tinggalkan satu baris kosong untuk perenggan baharu.</p>
+      <p className="hint">Tekan Enter untuk perenggan baharu.</p>
       <label htmlFor="slug">Pautan (Rumi, cth: kabinet-bincang-bantuan)</label>
       <input id="slug" name="slug" defaultValue={a.slug} placeholder="dijana automatik jika kosong" />
       <ImagePicker initial={a.image_url || ''} />
