@@ -16,3 +16,6 @@ Kategori diubah di `lib/cats.js`.
 
 ## Gambar
 Admin muat naik gambar terus dalam penyunting artikel. Gambar dikecilkan (maks 1200px, JPEG) di pelayar, disimpan dalam jadual `images` di Neon dan disajikan di `/img/<id>`.
+
+## Tukar Rumi -> Jawi (pilihan)
+Lihat `jawi-helper/README.md`. Pembantu berjalan di komputer anda sahaja.

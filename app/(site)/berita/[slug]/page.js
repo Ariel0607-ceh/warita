@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const a = await get((await params).slug);
   return { title: a ? (a.title || a.title_rumi) : undefined };
 }
-const paras = (s) => (s || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+const paras = (s) => (s || '').replace(/\r\n/g, '\n').split(/\n[ \t]*\n+/).map((x) => x.trim()).filter(Boolean);
 export default async function Berita({ params }) {
   const a = await get((await params).slug);
   if (!a) notFound();
@@ -26,7 +26,12 @@ export default async function Berita({ params }) {
       <span className="kat"><Tx j={c.name} r={c.rumi} rumi={rumi} /></span>
       <h1><Tx j={a.title} r={a.title_rumi} rumi={rumi} /></h1>
       <span className="meta">{tarikh(a.published_at)}{a.status !== 'published' ? ' · DRAF' : ''}</span>
-      {a.summary || a.summary_rumi ? <p className="sum"><Tx j={a.summary} r={a.summary_rumi} rumi={rumi} /></p> : null}
+      {a.summary || a.summary_rumi ? (
+        <div className="ringkasan">
+          <strong className="rk"><Tx j="ريڠکسن" r="Ringkasan" rumi={rumi} /></strong>
+          <p><Tx j={a.summary} r={a.summary_rumi} rumi={rumi} /></p>
+        </div>
+      ) : null}
       {a.image_url ? <Img a={a} /> : null}
       <div className="body">{Array.from({ length: n }, (_, i) => <p key={i}><Tx j={jp[i]} r={rp[i]} rumi={rumi} /></p>)}</div>
     </article>

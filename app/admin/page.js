@@ -19,7 +19,7 @@ export default async function Admin() {
           <form action={logoutAction}><button className="btn">Log keluar</button></form>
         </div>
       </div>
-      <table>
+      <div className="tbl"><table>
         <thead><tr><th>Tajuk</th><th>Kategori</th><th>Bahasa</th><th>Status</th><th></th></tr></thead>
         <tbody>{rows.map((r) => (
           <tr key={r.id}>
@@ -34,7 +34,7 @@ export default async function Admin() {
             </td>
           </tr>
         ))}</tbody>
-      </table>
+      </table></div>
       {!rows.length ? <p>Belum ada artikel.</p> : null}
     </>
   );

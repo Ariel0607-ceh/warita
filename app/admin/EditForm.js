@@ -39,7 +39,29 @@ function ImagePicker({ initial }) {
 }
 export default function EditForm({ a, action, cats, err }) {
   const [tab, setTab] = useState('jawi');
+  const [conv, setConv] = useState('');
   const J = tab === 'jawi';
+  async function tukar() {
+    const get = (id) => document.getElementById(id);
+    const pairs = [['title_rumi', 'title'], ['summary_rumi', 'summary'], ['body_rumi', 'body']];
+    if (!pairs.some(([r]) => get(r).value.trim())) { setConv('Isi tab Rumi dahulu.'); return; }
+    if (pairs.some(([, j]) => get(j).value.trim()) && !confirm('Ganti teks Jawi sedia ada dengan hasil tukaran?')) return;
+    setConv('Menukar… (mungkin ambil masa)');
+    try {
+      for (const [r, j] of pairs) {
+        const text = get(r).value;
+        if (!text.trim()) continue;
+        const res = await fetch('http://127.0.0.1:8765/convert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'Gagal');
+        get(j).value = d.jawi;
+      }
+      setConv('Siap. Semak tab Jawi dan betulkan jika perlu.');
+      setTab('jawi');
+    } catch (e) {
+      setConv(e instanceof TypeError ? 'Pembantu tidak dijumpai. Jalankan jawi_helper.py di komputer ini.' : 'Gagal: ' + e.message);
+    }
+  }
   const tabBtn = (k, label) => (
     <button type="button" role="tab" aria-selected={tab === k} className={'btn' + (tab === k ? ' main' : '')} onClick={() => setTab(k)}>{label}</button>
   );
@@ -49,6 +71,8 @@ export default function EditForm({ a, action, cats, err }) {
       {err ? <p className="err">Isi sekurang-kurangnya satu tajuk (Jawi atau Rumi).</p> : null}
       <input type="hidden" name="id" value={a.id || ''} />
       <div className="tabs" role="tablist">{tabBtn('jawi', 'Jawi')} {tabBtn('rumi', 'Rumi')}</div>
+      <p><button type="button" className="btn" onClick={tukar}>Tukar Rumi → Jawi (auto)</button> <span className="hint">{conv}</span></p>
+      <p className="hint"><a href="https://www.ejawimakmur.my/" target="_blank" rel="noopener noreferrer">Buka eJawiMakmur ↗</a> (salin Rumi, tampal, salin Jawi)</p>
       <p className="hint">Boleh isi satu bahasa sahaja. Jika dua-dua diisi, pembaca boleh papar Rumi di bawah Jawi. Bilangan perenggan Rumi dan Jawi hendaklah sama.</p>
       <div hidden={!J}>
         <label htmlFor="title">Tajuk (Jawi)</label>
@@ -66,7 +90,7 @@ export default function EditForm({ a, action, cats, err }) {
         <label htmlFor="body_rumi">Isi berita (Rumi)</label>
         <textarea id="body_rumi" name="body_rumi" lang="ms" rows={16} defaultValue={a.body_rumi} />
       </div>
-      <p className="hint">Tekan Enter untuk perenggan baharu.</p>
+      <p className="hint">Tinggalkan satu baris kosong untuk jarak antara perenggan. Enter sekali = baris baharu dalam perenggan yang sama.</p>
       <label htmlFor="slug">Pautan (Rumi, cth: kabinet-bincang-bantuan)</label>
       <input id="slug" name="slug" defaultValue={a.slug} placeholder="dijana automatik jika kosong" />
       <ImagePicker initial={a.image_url || ''} />

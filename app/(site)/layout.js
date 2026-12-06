@@ -33,7 +33,8 @@ export default async function SiteLayout({ children }) {
       <footer><div className="wrap"><span>
         <Link href="/admin" className="sym" aria-label="Admin">©</Link> {num(d.getFullYear())} واريتا
         {rumi ? <small className="rm" lang="ms"><bdi dir="ltr">© {d.getFullYear()} Warita</bdi></small> : null}
-      </span></div></footer>
+      </span>
+      <span><Tx j="دسلڠݢاراکن اوليه حارس نوفل" r="Diselenggarakan oleh Haris Naufal" rumi={rumi} /></span></div></footer>
     </>
   );
 }
